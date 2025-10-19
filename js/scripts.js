@@ -44,8 +44,10 @@ var search_params = {
 // function when the coloursed are picked
 var whiteButton = document.getElementById("white");
 var colouredButton = document.getElementById("colored");
-var clickedBtnColor="#4B6584;"
+var clickedBtnColor="#4B6584"
 var unclickedBtnColor="white"
+var textClickedColor="white"
+var textUnclickedColor="black"
 var selelectedOption = document.getElementById("style");
 var imageSelected = document.getElementById("photo-product");
 var whitePickedBtn=false;
@@ -59,10 +61,15 @@ var highQualityId = document.getElementById("q190");
 var BasicQualityBtn=true;
 var HighQualityBtn=false;
 var resultQuality = document.getElementById("result-quality");
+
 //function: When button is clicked it activate the basicquality
 function basicQuality(){
     BasicQualityBtn=true;
     HighQualityBtn=false;
+    basicQualityId.style["background-color"]=clickedBtnColor;
+    basicQualityId.style.color=textClickedColor
+    highQualityId.style["background-color"]=unclickedBtnColor;
+    highQualityId.style.color=textUnclickedColor;
     resultQuality.innerHTML = "Basic";
     if (whiteButton == true) {
         if (pickedOption == "plain") {
@@ -142,6 +149,11 @@ function highQuality() {
     BasicQualityBtn = false;
     HighQualityBtn = true;
     resultQuality.innerHTML="High";
+    basicQualityId.style["background-color"]=unclickedBtnColor;
+    basicQualityId.style.color=textUnclickedColor
+    highQualityId.style["background-color"]=clickedBtnColor;
+    highQualityId.style.color=textClickedColor;
+
     if (whiteButton==true){
         if (pickedOption == "plain") {
             var photoPlain = products.white.plain.photo;
